@@ -30,7 +30,7 @@ jobs:
       actions: write
       security-events: write
       pull-requests: write
-    uses: hwinther/reusable-workflows/.github/workflows/docker-container.yml@6b6810e17143f38ac9dc0f84d504e7ff08b1d2bf # v2.26.0
+    uses: hwinther/reusable-workflows/.github/workflows/docker-container.yml@337c494b2d21cebbb72f7dc10c02993da1bdf988 # v2.41.1
     with:
       container_registry: ghcr.io
       container_image_name_postfix: api
@@ -64,7 +64,7 @@ jobs:
       # the cluster's OCIRepository pins. A single file at the root: the Flux Kustomization applies
       # everything under its path.
       - name: Render, validate, push and sign
-        uses: hwinther/reusable-workflows/.github/actions/manifests@1fa5882e8aa1048af78492baf016f5a7b310be11 # v2.29.0
+        uses: hwinther/reusable-workflows/.github/actions/manifests@337c494b2d21cebbb72f7dc10c02993da1bdf988 # v2.41.1
         with:
           mode: push
           artifact: ghcr.io/hwinther/skylens/manifests
