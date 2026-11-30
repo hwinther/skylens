@@ -35,8 +35,10 @@ on:
       - "deploy/**"
       - ".github/workflows/pr-e2e.yml"
 
+# Only the deploy-feature label matters here. A run for any other label (Dependabot adds several right after
+# opening a PR) skips every job and gets its own group, so it can't cancel the real run.
 concurrency:
-  group: "${{ github.workflow }} @ ${{ github.event.pull_request.head.label || github.head_ref || github.ref }}"
+  group: "${{ github.workflow }} @ ${{ github.event.pull_request.head.label || github.head_ref || github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'deploy-feature' && format(' (ignored label, run {0})', github.run_id) || '' }}"
   cancel-in-progress: true
 
 jobs:
@@ -44,6 +46,7 @@ jobs:
   # every PR (no on.pull_request.paths) so the e2e-required check below always reports; a PR that
   # changes none of these paths skips the build and e2e jobs and passes it. Always true on push.
   changes:
+    if: ${{ !(github.event.action == 'labeled' && github.event.label.name != 'deploy-feature') }}
     runs-on: ubuntu-latest
     permissions:
       pull-requests: read
@@ -67,6 +70,7 @@ jobs:
 
   # The tag for builds of main: main-<sha7>, also used for the quality artifact below.
   main-tag:
+    if: ${{ !(github.event.action == 'labeled' && github.event.label.name != 'deploy-feature') }}
     runs-on: ubuntu-latest
     permissions: {}
     outputs:
@@ -361,9 +365,11 @@ jobs:
   # The required status check (ruleset "e2e-required" in wshno/devops): fails when any job on the
   # way to the e2e run failed or was cancelled, passes when they passed or were skipped (no matching
   # changes, or a draft). always() so it reports even when a job it needs failed.
-  e2e-required:
-    name: e2e-required
-    if: ${{ always() }}
+  # A skipped check counts as passed, so a run for an ignored label must not report one called
+  # e2e-required: both the job key and the name differ then.
+  e2e-gate:
+    name: ${{ github.event.action == 'labeled' && github.event.label.name != 'deploy-feature' && 'e2e gate (ignored label)' || 'e2e-required' }}
+    if: ${{ always() && !(github.event.action == 'labeled' && github.event.label.name != 'deploy-feature') }}
     needs: [changes, build, e2e-base, e2e-image, e2e]
     runs-on: ubuntu-latest
     permissions: {}
