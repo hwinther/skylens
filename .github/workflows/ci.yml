@@ -5,7 +5,7 @@ on:
   pull_request:
     branches:
       - main
-    types: [opened, reopened, labeled, synchronize, ready_for_review]
+    types: [opened, reopened, synchronize, ready_for_review]
 
 concurrency:
   group: "${{ github.workflow }} @ ${{ github.event.pull_request.head.label || github.head_ref || github.ref }}"
