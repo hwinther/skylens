@@ -1,0 +1,3 @@
+# The files each image is built from, one `<image>=<path>[,<path>...]` per line. The manifest
+# diff reports their changes, since the rendered manifests only carry placeholder image tags.
+api=Dockerfile,backend/global.json

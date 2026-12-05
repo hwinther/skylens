@@ -46,7 +46,7 @@ RUN dotnet publish backend/src/Api/Api.csproj -c Release -o /app/publish /p:UseA
 
 # 3) Fetch the PINNED offline aircraft DB and verify its checksum. Pinning the git commit + sha256
 #    keeps the baked DB reproducible; a mismatch fails the build rather than shipping a swapped file.
-FROM debian:trixie-slim AS aircraftdb
+FROM debian:13-slim AS aircraftdb
 ENV DEBIAN_FRONTEND=noninteractive
 ENV AIRCRAFT_DB_URL=https://raw.githubusercontent.com/wiedehopf/tar1090-db/8661aac00ad9caf09aac9f8ebe614ad1c35632bc/aircraft.csv.gz
 ENV AIRCRAFT_DB_SHA256=f35926918a40d9acdae6e5970f748d5f5948cb0289fb013bf3bbe5c7dbeb3221
