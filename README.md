@@ -19,7 +19,7 @@ streams a live ADS-B feed and enriches it on demand.
   preview using a sensor-fusion pipeline (GPS + rotation vector projected through a pinhole model —
   no ARCore/SLAM; the planes are effectively at infinity). Also has a map/list fallback and a
   **demo mode** that replays recorded traffic for development on an emulator or desktop.
-- **`backend/`** — ASP.NET Core 10 Minimal API + SignalR gateway. Consumes an ADS-B MQTT feed,
+- **`backend/`** — ASP.NET Core 11 Minimal API + SignalR gateway. Consumes an ADS-B MQTT feed,
   keeps an in-memory aircraft state store, and pushes a slim per-subscriber snapshot over a SignalR
   hub (~1 Hz). Enriches aircraft with registration/type (bundled offline DB, OpenSky fallback),
   away-area coverage (adsb.lol, ADS-B Exchange fallback), and on-tap route lookups (FlightAware AeroAPI), all behind
@@ -36,7 +36,7 @@ The container image is `ghcr.io/hwinther/skylens/api`, deployed to `skylens.wsh.
 skylens/
 ├── app/          # Expo / React Native app (AR overlay, map, auth, demo mode)
 │   └── src/ar/   # pure-TS geo + projection math (unit-tested, runs on any OS)
-├── backend/      # ASP.NET Core 10 gateway (Skylens.slnx, project src/Api, tests tests/Api.Tests)
+├── backend/      # ASP.NET Core 11 gateway (Skylens.slnx, project src/Api, tests tests/Api.Tests)
 ├── Dockerfile    # backend image build (publish + baked aircraft DB → aspnet runtime)
 ├── GitVersion.yml
 └── .github/      # CI, dependabot, labeler, security scans

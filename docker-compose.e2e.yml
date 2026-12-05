@@ -1,6 +1,6 @@
 # E2E compose stack for the pr-preview workflow (and local Playwright runs against a built image).
 #
-# One combined skylens image (ASP.NET Core 10 API + the Expo web SPA in wwwroot, same-origin) run in
+# One combined skylens image (ASP.NET Core 11 API + the Expo web SPA in wwwroot, same-origin) run in
 # MQTT-replay + DevAuth mode, so Playwright can drive the real web frontend against a real backend
 # with NO broker, NO OIDC, NO database, and NO secrets. NOTE: this deliberately DIVERGES from the
 # deployed preview (hwinther/proxmox: clusters/production/apps/previews/skylens/base/deployment.yaml),
@@ -62,7 +62,7 @@ services:
       otel-collector:
         condition: service_started
 
-  # Readiness gate. The mcr.microsoft.com/dotnet/aspnet:10.0 base image ships no curl/wget, so `app`
+  # Readiness gate. The mcr.microsoft.com/dotnet/aspnet:11.0 base image ships no curl/wget, so `app`
   # carries no healthcheck of its own. This tiny curl sidecar polls /healthz (which always returns
   # 200, degraded flag when replay is stale); `docker compose up --wait` blocks until the sidecar
   # reports healthy, i.e. until the API is actually serving. (A run-to-completion sidecar does NOT

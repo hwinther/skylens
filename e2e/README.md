@@ -88,6 +88,6 @@ counts statement lines, V8 counts every executable line through the source maps.
 `e2e/` is its own npm package on `@wshno/playwright-config`, which pins Playwright and supplies the
 shared defaults. Source mode still starts `expo start` in `../app`, so `npm install` there too.
 
-Requirements: the .NET 10 SDK on `PATH` (the backend server is `dotnet run`) and the Chromium browser
+Requirements: the .NET 11 SDK on `PATH` (the backend server is `dotnet run`) and the Chromium browser
 (`npx playwright install chromium`, run once). No MQTT broker, OIDC provider, or device is needed.
 `CI=1` makes the run non-reusing, retry-once, and `--forbid-only`.
