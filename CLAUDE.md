@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`skylens` is an Android **AR sky-spotter**: an Expo/React Native app plus an ASP.NET Core 10
+`skylens` is an Android **AR sky-spotter**: an Expo/React Native app plus an ASP.NET Core 11
 gateway. The app overlays labels on the camera preview using GPS + compass/gyro sensor fusion
 (pinhole projection, no ARCore — targets are effectively at infinity). Aircraft are the core layer;
 it also shows AIS vessels, satellites (CelesTrak TLEs, SatNOGS transmitters), planets/moon/sky
@@ -27,7 +27,7 @@ OIDC + PKCE; the backend validates the RFC 9068 JWT with audience `skylens-api`.
     stores, demo-mode feed, UI components and hooks.
   - `*.web.tsx` / `*.web.ts` siblings are the react-native-web variants (e.g. the map screen
     becomes a Leaflet/list view, web camera + DeviceOrientation sensors).
-- `backend/` — ASP.NET Core 10 Minimal API + SignalR (`Skylens.slnx`, project `src/Api`, tests
+- `backend/` — ASP.NET Core 11 Minimal API + SignalR (`Skylens.slnx`, project `src/Api`, tests
   `tests/Api.Tests`, xunit v3 on Microsoft.Testing.Platform).
 - `e2e/` — Playwright web ↔ backend suite, its own npm package (see `e2e/README.md`).
 - `deploy/` — kustomize workload manifests, rendered and pushed as a signed OCI artifact on release

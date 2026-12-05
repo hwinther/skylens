@@ -1,4 +1,4 @@
-# skylens gateway: ASP.NET Core 10 Minimal API + SignalR. Ingests dump1090-fa aircraft.json and
+# skylens gateway: ASP.NET Core 11 Minimal API + SignalR. Ingests dump1090-fa aircraft.json and
 # ais-catcher AIS from mosquitto, keeps a slim in-memory state, and fans it out to the app over
 # SignalR. JWTs (aud=skylens-api) are validated in-app, so the ingress needs no forward-auth.
 #

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 #
-# Single image for the skylens gateway: ASP.NET Core 10 Minimal API + SignalR, serving the Expo web
+# Single image for the skylens gateway: ASP.NET Core 11 Minimal API + SignalR, serving the Expo web
 # app (SPA) from wwwroot same-origin, with the pinned wiedehopf/tar1090-db aircraft.csv.gz baked in
 # for offline registration/type enrichment. Pure .NET runtime — multi-arch OK (no native binaries).
 
@@ -34,7 +34,7 @@ ENV EXPO_PUBLIC_FORCE_LIVE=1 \
 RUN npx expo export --platform web --source-maps
 
 # 2) Publish the API -> /app/publish. The SPA is copied into wwwroot BEFORE publish so it's embedded.
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS backend
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS backend
 ARG APP_VERSION=0.0.0-dev
 ARG GIT_SHA=unknown
 WORKDIR /src
@@ -90,7 +90,7 @@ RUN set -eux; \
 #    k8s deployment already pins via runAsUser). Consequences: no `docker exec` shell into the
 #    container, and any in-container healthcheck would need a sidecar (the e2e compose already
 #    polls /healthz from a curl sidecar for exactly this reason).
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-resolute-chiseled-extra AS final
 WORKDIR /app
 COPY --from=backend /app/publish ./
 COPY --from=aircraftdb /out/aircraft.csv.gz /app/data/aircraft.csv.gz

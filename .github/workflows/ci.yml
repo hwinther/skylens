@@ -32,6 +32,6 @@ jobs:
       node_changes_regex: "app/.*|backend/src/Api/openapi.json"
       node_extra_command: "npm run openapi:generate && npm run test:scripts"
       dotnet_enabled: true
-      dotnet_version: "10.0.x"
+      dotnet_version: "11.0.x"
       dotnet_working_directory: "backend"
       dotnet_solution_file: "Skylens.slnx"
