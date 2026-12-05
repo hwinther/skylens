@@ -31,7 +31,7 @@ jobs:
       actions: read
       pull-requests: write
       issues: write
-    uses: hwinther/reusable-workflows/.github/workflows/nightly-preview-e2e.yml@8b08a959630464cef264fef5b518e1ce39d7d769 # v2.37.0
+    uses: hwinther/reusable-workflows/.github/workflows/nightly-preview-e2e.yml@79d92560bd4f25499ba70ceaf1ee54027d891208 # v2.44.0
     with:
       app_name: skylens
       # Anonymous, and bypasses Authelia on skylens-nightly (as on skylens.wsh.no it carries no data).
