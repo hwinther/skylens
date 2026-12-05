@@ -313,7 +313,7 @@ jobs:
 
       - name: Post or update the sticky PR comment
         continue-on-error: true
-        uses: hwinther/reusable-workflows/.github/actions/sticky-pr-comment@5ba6e5a72dec8dcd121cc864279889bb2fa6ed73 # v2.31.0
+        uses: hwinther/reusable-workflows/.github/actions/sticky-pr-comment@79d92560bd4f25499ba70ceaf1ee54027d891208 # v2.44.0
         with:
           github_token: ${{ github.token }}
           comment_identifier: skylens-maestro
