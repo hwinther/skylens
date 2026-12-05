@@ -1,0 +1,12 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- coverlet.MTP reads testconfig.json next to the test assembly. With the file present it is
+       authoritative: no default filters are added, so it lists what to instrument (include) and
+       leaves out source-generated code (obj/, *.g.cs) as well as the usual attributes. The shared
+       file lives in backend/tests/ and is linked into each test project's output. -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)testconfig.json" Link="testconfig.json"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
