@@ -17,7 +17,7 @@ jobs:
   teardown:
     permissions:
       contents: read
-    uses: hwinther/reusable-workflows/.github/workflows/gitops-preview-teardown.yml@959a31d22b4b8e07cadd86e99953277ace3c4d61 # v2.48.2
+    uses: hwinther/reusable-workflows/.github/workflows/gitops-preview-teardown.yml@cbbc76a3f65c54c8855aa785c6aba0841d3ae23b # v2.49.0
     with:
       target_repo: hwinther/proxmox
       preview_base_path: clusters/production/apps/previews/skylens
@@ -34,7 +34,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Mark the preview-URL comment as torn down
-        uses: hwinther/reusable-workflows/.github/actions/sticky-pr-comment@959a31d22b4b8e07cadd86e99953277ace3c4d61 # v2.48.2
+        uses: hwinther/reusable-workflows/.github/actions/sticky-pr-comment@cbbc76a3f65c54c8855aa785c6aba0841d3ae23b # v2.49.0
         with:
           github_token: ${{ github.token }}
           comment_identifier: skylens-preview-env

@@ -19,7 +19,7 @@ jobs:
       pull-requests: write
       packages: read
     if: ${{ github.event_name != 'pull_request' || github.event.pull_request.draft == false }}
-    uses: hwinther/reusable-workflows/.github/workflows/pr-build.yml@5f93d88183deb19afd8377e9b87b656f8b180a89 # v2.48.3
+    uses: hwinther/reusable-workflows/.github/workflows/pr-build.yml@cbbc76a3f65c54c8855aa785c6aba0841d3ae23b # v2.49.0
     with:
       pr_report_enabled: true
       node_enabled: true
