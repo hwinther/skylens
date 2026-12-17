@@ -76,10 +76,12 @@ public sealed class TerrainDbService : IHostedService
                 {
                     for (var b = 0; b < sub; b++)
                     {
-                        var x = (col - half + (b + 0.5) / sub - 0.5) * cellKm;
-                        var y = (half - row - (a + 0.5) / sub + 0.5) * cellKm;
-                        var dist = Math.Sqrt(x * x + y * y);
-                        var (pLat, pLon) = dist == 0 ? (lat, lon) : Destination(lat, lon, Math.Atan2(x, y), dist);
+                        // East/north offsets (km) of the sub-sample from the centre. The compass bearing
+                        // (clockwise from north) is atan2(east, north), the reverse of the maths-angle order.
+                        var east = (col - half + (b + 0.5) / sub - 0.5) * cellKm;
+                        var north = (half - row - (a + 0.5) / sub + 0.5) * cellKm;
+                        var dist = Math.Sqrt(east * east + north * north);
+                        var (pLat, pLon) = dist == 0 ? (lat, lon) : Destination(lat, lon, Math.Atan2(east, north), dist);
                         var m = Lookup(grids, pLat, pLon);
                         if (m > 0)
                         {

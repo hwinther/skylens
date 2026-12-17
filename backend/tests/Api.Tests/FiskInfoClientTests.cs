@@ -47,7 +47,7 @@ public sealed class FiskInfoClientTests
     private const string ShipRegisterJson =
         """{"mmsi":257011940,"imo":9271819,"callSign":"LABC","regno":"N-0123-B","name":"BALDER","lengthOverall":24.5,"length":23.0,"breadth":7.0,"grossTonnage":150.0,"registered":true,"type":{"id":"FISH","descriptionEn":"Fishing vessel","descriptionNo":"Fiskefartøy"},"owner":{"orgNumber":123456789,"name":"Balder AS"}}""";
 
-    private static FiskInfoClient CreateClient(
+    private static FiskInfoClient CreateFiskInfoClient(
         StubHandler handler,
         TimeProvider time,
         UpstreamBudget? budget = null,
@@ -76,7 +76,7 @@ public sealed class FiskInfoClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler();
-        var client = CreateClient(handler, time, configured: false);
+        var client = CreateFiskInfoClient(handler, time, configured: false);
 
         var result = await client.GetZonesAsync(TestContext.Current.CancellationToken);
 
@@ -90,7 +90,7 @@ public sealed class FiskInfoClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler();
-        var client = CreateClient(handler, time, configured: false);
+        var client = CreateFiskInfoClient(handler, time, configured: false);
 
         var result = await client.GetLostGearAsync(TestContext.Current.CancellationToken);
 
@@ -103,7 +103,7 @@ public sealed class FiskInfoClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler();
-        var client = CreateClient(handler, time, configured: false);
+        var client = CreateFiskInfoClient(handler, time, configured: false);
 
         var result = await client.LookupShipRegisterAsync("257011940", TestContext.Current.CancellationToken);
 
@@ -116,7 +116,7 @@ public sealed class FiskInfoClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler();
-        var client = CreateClient(handler, time, budget: UpstreamBudget.Daily(0, time));
+        var client = CreateFiskInfoClient(handler, time, budget: UpstreamBudget.Daily(0, time));
 
         var result = await client.GetZonesAsync(TestContext.Current.CancellationToken);
 
@@ -133,7 +133,7 @@ public sealed class FiskInfoClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler { TokenStatus = HttpStatusCode.Unauthorized };
-        var client = CreateClient(handler, time);
+        var client = CreateFiskInfoClient(handler, time);
 
         var result = await client.GetZonesAsync(TestContext.Current.CancellationToken);
 
@@ -153,13 +153,13 @@ public sealed class FiskInfoClientTests
         {
             CodBody = CodJson, ForbiddenBody = ForbiddenJson, ZeroBody = ZeroJson,
         };
-        var client = CreateClient(handler, time);
+        var client = CreateFiskInfoClient(handler, time);
 
         var result = await client.GetZonesAsync(TestContext.Current.CancellationToken);
 
         Assert.NotNull(result);
         Assert.Null(client.LastReason);
-        Assert.Equal(T0, result!.FetchedAt);
+        Assert.Equal(T0, result.FetchedAt);
         Assert.Equal(3, result.Zones.Count);
 
         var cod = Assert.Single(result.Zones, z => z.Kind == "cod");
@@ -188,12 +188,12 @@ public sealed class FiskInfoClientTests
         {
             CodBody = CodJson, ForbiddenStatus = HttpStatusCode.InternalServerError, ZeroBody = ZeroJson,
         };
-        var client = CreateClient(handler, time);
+        var client = CreateFiskInfoClient(handler, time);
 
         var result = await client.GetZonesAsync(TestContext.Current.CancellationToken);
 
         Assert.NotNull(result);
-        Assert.Equal(2, result!.Zones.Count);
+        Assert.Equal(2, result.Zones.Count);
         Assert.Contains(result.Zones, z => z.Kind == "cod");
         Assert.Contains(result.Zones, z => z.Kind == "zero");
         Assert.DoesNotContain(result.Zones, z => z.Kind == "forbidden");
@@ -208,7 +208,7 @@ public sealed class FiskInfoClientTests
         {
             CodBody = CodJson, ForbiddenBody = ForbiddenJson, ZeroBody = ZeroJson, TokenGate = release.Task,
         };
-        var client = CreateClient(handler, time);
+        var client = CreateFiskInfoClient(handler, time);
 
         var tasks = Enumerable.Range(0, 10)
                               .Select(_ => client.GetZonesAsync(TestContext.Current.CancellationToken))
@@ -236,12 +236,12 @@ public sealed class FiskInfoClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler { LostGearBody = LostGearJson };
-        var client = CreateClient(handler, time);
+        var client = CreateFiskInfoClient(handler, time);
 
         var gear = await client.GetLostGearAsync(TestContext.Current.CancellationToken);
 
         Assert.NotNull(gear);
-        var g = Assert.Single(gear!);
+        var g = Assert.Single(gear);
         Assert.Equal("NET", g.ToolTypeCode);
         Assert.Equal(3, g.Count);
         Assert.Equal(new DateTimeOffset(2026, 7, 1, 10, 0, 0, TimeSpan.Zero), g.LostTime);
@@ -262,12 +262,12 @@ public sealed class FiskInfoClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler { ShipRegisterBody = ShipRegisterJson };
-        var client = CreateClient(handler, time);
+        var client = CreateFiskInfoClient(handler, time);
 
         var reg = await client.LookupShipRegisterAsync("257011940", TestContext.Current.CancellationToken);
 
         Assert.NotNull(reg);
-        Assert.Equal("257011940", reg!.Mmsi);
+        Assert.Equal("257011940", reg.Mmsi);
         Assert.Equal(9271819, reg.Imo);
         Assert.Equal("LABC", reg.CallSign);
         Assert.Equal("BALDER", reg.Name);
@@ -291,7 +291,7 @@ public sealed class FiskInfoClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler { ShipRegisterStatus = status };
-        var client = CreateClient(handler, time);
+        var client = CreateFiskInfoClient(handler, time);
 
         var reg = await client.LookupShipRegisterAsync("999999999", TestContext.Current.CancellationToken);
 
@@ -304,7 +304,7 @@ public sealed class FiskInfoClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler { ShipRegisterBody = ShipRegisterJson };
-        var client = CreateClient(handler, time, budget: UpstreamBudget.Daily(0, time));
+        var client = CreateFiskInfoClient(handler, time, budget: UpstreamBudget.Daily(0, time));
 
         var reg = await client.LookupShipRegisterAsync("257011940", TestContext.Current.CancellationToken);
 
@@ -355,7 +355,7 @@ public sealed class FiskInfoClientTests
     private static void AssertGeometryVerbatim(string expectedJson, JsonNode? actual)
     {
         Assert.NotNull(actual);
-        Assert.Equal(JsonNode.Parse(expectedJson)!.ToJsonString(), actual!.ToJsonString());
+        Assert.Equal(JsonNode.Parse(expectedJson)!.ToJsonString(), actual.ToJsonString());
     }
 
     /// <summary>Returns a fresh <see cref="HttpClient" /> over the shared stub handler for every named client.</summary>
@@ -399,7 +399,7 @@ public sealed class FiskInfoClientTests
         public int TotalCalls =>
             TokenCalls + CodCalls + ForbiddenCalls + ZeroCalls + LostGearCalls + ShipRegisterCalls;
 
-        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var uri = request.RequestUri!.AbsoluteUri;
 
@@ -407,7 +407,7 @@ public sealed class FiskInfoClientTests
             {
                 Interlocked.Increment(ref _tokenCalls);
                 if (TokenGate is not null)
-                    await TokenGate.WaitAsync(ct);
+                    await TokenGate.WaitAsync(cancellationToken);
                 return Json(TokenStatus, TokenStatus == HttpStatusCode.OK ? TokenJson : "");
             }
 

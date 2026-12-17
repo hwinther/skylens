@@ -10,7 +10,7 @@ public sealed class UpstreamBudget
     private readonly int _limit;
     private readonly Func<DateTimeOffset, DateTimeOffset> _windowStart;
     private readonly TimeProvider _time;
-    private readonly object _gate = new();
+    private readonly Lock _gate = new();
 
     private DateTimeOffset _currentWindow;
     private int _used;
