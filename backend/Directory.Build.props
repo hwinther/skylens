@@ -5,6 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- .NET analyzers: every Security rule (taint rules CA3001-CA3012, weak crypto, insecure
+         deserialization, token validation) on top of the default set. -->
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
     <InvariantGlobalization>true</InvariantGlobalization>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <!-- Commit packages.lock.json for reproducible restores; the dependabot-update-dotnet-lockfiles
@@ -18,4 +21,11 @@
     <FileVersion>0.0.0.1</FileVersion>
     <InformationalVersion>0.0.0-dev</InformationalVersion>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
 </Project>
