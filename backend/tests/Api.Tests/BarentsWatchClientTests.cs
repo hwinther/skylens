@@ -219,7 +219,7 @@ public sealed class BarentsWatchClientTests
         var meta = await client.LookupAsync("257011940", TestContext.Current.CancellationToken);
 
         Assert.NotNull(meta);
-        Assert.Equal("257011940", meta!.Mmsi);
+        Assert.Equal("257011940", meta.Mmsi);
         Assert.Equal("LABC", meta.CallSign);
         Assert.Equal(9271819, meta.Imo);
         Assert.Equal("TROMSO", meta.Destination);
@@ -321,7 +321,7 @@ public sealed class BarentsWatchClientTests
         public int FilterCalls => Volatile.Read(ref _filterCalls);
         public int TotalCalls => TokenCalls + SnapshotCalls + FilterCalls;
 
-        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var uri = request.RequestUri!.AbsoluteUri;
 
@@ -339,7 +339,7 @@ public sealed class BarentsWatchClientTests
 
             Interlocked.Increment(ref _snapshotCalls);
             if (SnapshotGate is not null)
-                await SnapshotGate.WaitAsync(ct);
+                await SnapshotGate.WaitAsync(cancellationToken);
             return Json(HttpStatusCode.OK, SnapshotBody);
         }
 

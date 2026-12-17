@@ -44,7 +44,7 @@ public sealed class SatNogsClientTests
         long? downlinkLow, string? mode, string status, bool alive, string? type = "Transmitter") =>
         new("desc", type, downlinkLow, null, null, null, mode, 1200, status, alive);
 
-    private static SatNogsClient CreateClient(
+    private static SatNogsClient CreateSatNogsClient(
         StubHandler handler,
         TimeProvider time,
         UpstreamBudget? budget = null,
@@ -123,7 +123,7 @@ public sealed class SatNogsClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler { Body = ArrayJson(Tx(25544, "active", true, 145_800_000, "FM")) };
-        var client = CreateClient(handler, time);
+        var client = CreateSatNogsClient(handler, time);
 
         Assert.Equal(0, handler.TotalCalls); // construction alone triggers no I/O
 
@@ -144,7 +144,7 @@ public sealed class SatNogsClientTests
                 Tx(25544, "active", true, 437_800_000, "FM"),
                 Tx(null, "active", true, 100_000_000, "FM")), // null NORAD → skipped
         };
-        var client = CreateClient(handler, time, budget);
+        var client = CreateSatNogsClient(handler, time, budget);
 
         var map = await client.GetAsync(TestContext.Current.CancellationToken);
 
@@ -160,7 +160,7 @@ public sealed class SatNogsClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler { Body = ArrayJson(Tx(25544, "active", true, 145_800_000, "FM")) };
-        var client = CreateClient(handler, time);
+        var client = CreateSatNogsClient(handler, time);
 
         var first = await client.GetAsync(TestContext.Current.CancellationToken);
         time.Advance(TimeSpan.FromHours(23)); // within the 24 h TTL
@@ -177,7 +177,7 @@ public sealed class SatNogsClientTests
     {
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler { Body = ArrayJson(Tx(25544, "active", true, 145_800_000, "FM")) };
-        var client = CreateClient(handler, time);
+        var client = CreateSatNogsClient(handler, time);
 
         var first = await client.GetAsync(TestContext.Current.CancellationToken);
         Assert.Single(first);
@@ -201,7 +201,7 @@ public sealed class SatNogsClientTests
         var budget = UpstreamBudget.Daily(60, time);
         var handler = new StubHandler { Status = HttpStatusCode.InternalServerError }; // would fail if touched
         var fixture = Path.Combine(AppContext.BaseDirectory, "fixtures", "transmitters.json");
-        var client = CreateClient(handler, time, budget, transmittersFile: fixture, development: true);
+        var client = CreateSatNogsClient(handler, time, budget, transmittersFile: fixture, development: true);
 
         var map = await client.GetAsync(TestContext.Current.CancellationToken);
 
@@ -218,7 +218,7 @@ public sealed class SatNogsClientTests
         var time = new FakeTimeProvider(T0);
         var handler = new StubHandler { Body = ArrayJson(Tx(25544, "active", true, 145_800_000, "FM")) };
         var fixture = Path.Combine(AppContext.BaseDirectory, "fixtures", "transmitters.json");
-        var client = CreateClient(handler, time, transmittersFile: fixture, development: false);
+        var client = CreateSatNogsClient(handler, time, transmittersFile: fixture, development: false);
 
         var map = await client.GetAsync(TestContext.Current.CancellationToken);
 
@@ -236,7 +236,7 @@ public sealed class SatNogsClientTests
 
         public int TotalCalls => Volatile.Read(ref _totalCalls);
 
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Interlocked.Increment(ref _totalCalls);
             return Task.FromResult(new HttpResponseMessage(Status)

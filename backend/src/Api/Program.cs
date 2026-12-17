@@ -425,8 +425,11 @@ app.MapFallbackToFile("index.html", new StaticFileOptions
     OnPrepareResponse = static ctx => ctx.Context.Response.Headers.CacheControl = "no-store",
 }).AllowAnonymous();
 
-app.Run();
+await app.RunAsync();
 
 /// <summary>Test-visibility partial for <c>WebApplicationFactory&lt;Program&gt;</c>.</summary>
 [ExcludeFromCodeCoverage]
-public partial class Program;
+public partial class Program
+{
+    protected Program() { }
+}

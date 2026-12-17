@@ -76,7 +76,7 @@ public sealed class CelestrakTleServiceTests
         var snapshot = await service.GetAsync(TestContext.Current.CancellationToken);
 
         Assert.NotNull(snapshot);
-        Assert.Equal(3, snapshot!.Records.Count);
+        Assert.Equal(3, snapshot.Records.Count);
         Assert.Equal(3, budget.Used);                 // one unit per group
         Assert.Equal(1, handler.GroupCalls("amateur"));
         Assert.Equal(1, handler.GroupCalls("stations"));
@@ -141,7 +141,7 @@ public sealed class CelestrakTleServiceTests
         // 1) A clean first cycle populates the snapshot.
         var first = await service.GetAsync(TestContext.Current.CancellationToken);
         Assert.NotNull(first);
-        Assert.Equal(2, first!.Records.Count);
+        Assert.Equal(2, first.Records.Count);
 
         // 2) Age the snapshot past its TTL, then make the FIRST group return CelesTrak's 200-plain-text.
         time.Advance(TimeSpan.FromHours(2) + TimeSpan.FromMinutes(1));
@@ -205,7 +205,7 @@ public sealed class CelestrakTleServiceTests
         var snapshot = await service.GetAsync(TestContext.Current.CancellationToken);
 
         Assert.NotNull(snapshot);
-        Assert.Single(snapshot!.Records);
+        Assert.Single(snapshot.Records);
         Assert.Null(service.LastReason);
         Assert.Equal(2, handler.TotalCalls);
     }
@@ -270,7 +270,7 @@ public sealed class CelestrakTleServiceTests
         Assert.Equal(0, budget.Used);        // and never spends budget
         Assert.Null(service.LastReason);
         // 22 records in the fixture, 21 distinct — ISS (25544) is a real stations+amateur crossover.
-        Assert.Equal(21, snapshot!.Records.Count);
+        Assert.Equal(21, snapshot.Records.Count);
         var iss = Assert.Single(snapshot.Records, r => r.Omm.NoradCatId == 25544);
         Assert.Equal("stations", iss.AppGroup); // dedupe kept the higher-precedence group
     }
@@ -288,7 +288,7 @@ public sealed class CelestrakTleServiceTests
 
         Assert.NotNull(snapshot);
         Assert.Equal(1, handler.TotalCalls);  // fixture ignored → real fetch happened
-        Assert.Single(snapshot!.Records);     // the network's single record, not the fixture's 21
+        Assert.Single(snapshot.Records);     // the network's single record, not the fixture's 21
     }
 
     /// <summary>
@@ -309,13 +309,13 @@ public sealed class CelestrakTleServiceTests
         public int TotalCalls => Volatile.Read(ref _totalCalls);
         public int GroupCalls(string group) => _groupCalls.TryGetValue(group, out var n) ? n : 0;
 
-        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var group = ExtractGroup(request.RequestUri!.Query);
             _groupCalls.AddOrUpdate(group, 1, static (_, n) => n + 1);
 
             if (Interlocked.Increment(ref _totalCalls) == 1 && FirstRequestGate is not null)
-                await FirstRequestGate.WaitAsync(ct);
+                await FirstRequestGate.WaitAsync(cancellationToken);
 
             var body = Bodies.TryGetValue(group, out var b) ? b : "[]";
             return new HttpResponseMessage(Status)

@@ -195,7 +195,7 @@ public sealed class AisStreamClient : BackgroundService, IVesselAwayModeSource
                 result = await ws.ReceiveAsync(buffer, ct);
                 if (result.MessageType == WebSocketMessageType.Close)
                     return;
-                message.Write(buffer, 0, result.Count);
+                await message.WriteAsync(buffer.AsMemory(0, result.Count), ct);
             } while (!result.EndOfMessage);
 
             Apply(message.GetBuffer().AsSpan(0, (int)message.Length), _time.GetUtcNow());
@@ -231,8 +231,10 @@ public sealed class AisStreamClient : BackgroundService, IVesselAwayModeSource
         var c0 = (int)Math.Floor((lon - dLon) / CellSizeDeg);
         var c1 = (int)Math.Floor((lon + dLon) / CellSizeDeg);
         for (var r = r0; r <= r1; r++)
-        for (var c = c0; c <= c1; c++)
-            yield return (r, WrapCol(c));
+        {
+            for (var c = c0; c <= c1; c++)
+                yield return (r, WrapCol(c));
+        }
     }
 
     private static int WrapCol(int c)
