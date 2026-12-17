@@ -20,7 +20,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.Equal("257681000", v!.Mmsi);
+        Assert.Equal("257681000", v.Mmsi);
         Assert.Equal(VesselKind.Ship, v.Kind);
         Assert.Equal(1, v.MsgType);
         Assert.Equal(59.887573, v.Lat);
@@ -44,7 +44,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.Equal(2, v!.MsgType);
+        Assert.Equal(2, v.MsgType);
         Assert.Equal(VesselKind.Ship, v.Kind);
         Assert.True(v.HasPosition);
         Assert.Equal(4.2, v.Sog);
@@ -60,7 +60,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.Equal(3, v!.MsgType);
+        Assert.Equal(3, v.MsgType);
         Assert.Equal(VesselKind.Ship, v.Kind);
         Assert.True(v.HasPosition);
     }
@@ -75,7 +75,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.Equal(5, v!.MsgType);
+        Assert.Equal(5, v.MsgType);
         Assert.Equal(VesselKind.Ship, v.Kind);
         Assert.False(v.HasPosition); // static/voyage reports carry no lat/lon
         Assert.Equal("DRONNINGEN", v.ShipName);
@@ -114,7 +114,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.Equal(18, v!.MsgType);
+        Assert.Equal(18, v.MsgType);
         Assert.Equal(VesselKind.Ship, v.Kind);
         Assert.True(v.HasPosition);
         Assert.Equal(41.6, v.Cog);
@@ -132,7 +132,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.Equal(19, v!.MsgType);
+        Assert.Equal(19, v.MsgType);
         Assert.Equal(VesselKind.Ship, v.Kind);
         Assert.True(v.HasPosition);
         Assert.Equal("TESTBOAT", v.ShipName);
@@ -149,7 +149,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.Equal(21, v!.MsgType);
+        Assert.Equal(21, v.MsgType);
         Assert.Equal(VesselKind.Aton, v.Kind);
         Assert.Equal(5, v.AidType);
         Assert.Equal("Light, without sectors", v.AidTypeText);
@@ -171,7 +171,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.Equal(24, v!.MsgType);
+        Assert.Equal(24, v.MsgType);
         Assert.Equal("LUMIA", v.ShipName);
         Assert.Null(v.ShipType);
         Assert.Null(v.CallSign);
@@ -188,7 +188,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.Equal(36, v!.ShipType);
+        Assert.Equal(36, v.ShipType);
         Assert.Equal("Sailing", v.ShipTypeText);
         Assert.Equal("LE9237", v.CallSign);
         Assert.Equal(6, v.DimBow);
@@ -208,7 +208,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.Null(v!.Sog);
+        Assert.Null(v.Sog);
         Assert.Null(v.Cog);
         Assert.Null(v.Heading);
         Assert.True(v.HasPosition); // the position itself is valid
@@ -225,7 +225,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.False(v!.HasPosition);
+        Assert.False(v.HasPosition);
         Assert.Null(v.Lat);
         Assert.Null(v.Lon);
         Assert.Equal(5, v.Sog); // non-position fields still decode
@@ -242,7 +242,7 @@ public sealed class AisCatcherParserTests
         var v = AisCatcherParser.Parse(json);
 
         Assert.NotNull(v);
-        Assert.Equal("257000004", v!.Mmsi);
+        Assert.Equal("257000004", v.Mmsi);
         Assert.Equal(241, v.Heading);
         Assert.Equal(90.5, v.Cog);
     }

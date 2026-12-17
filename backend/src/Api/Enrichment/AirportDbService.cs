@@ -390,7 +390,8 @@ public sealed class AirportDbService : IHostedService
         var sb = new StringBuilder();
         var inQuotes = false;
 
-        for (var i = 0; i < line.Length; i++)
+        var i = 0;
+        while (i < line.Length)
         {
             var c = line[i];
             if (inQuotes)
@@ -425,6 +426,8 @@ public sealed class AirportDbService : IHostedService
             {
                 sb.Append(c);
             }
+
+            i++;
         }
 
         fields.Add(sb.ToString());

@@ -47,7 +47,7 @@ public sealed class CelestrakTleService
     private readonly ILogger<CelestrakTleService> _logger;
 
     private readonly SemaphoreSlim _gate = new(1, 1);
-    private readonly object _refreshLock = new();
+    private readonly Lock _refreshLock = new();
 
     private volatile TleSnapshot? _snapshot;
     private DateTimeOffset _backoffUntil;
@@ -264,9 +264,10 @@ public sealed class CelestrakTleService
 
             return doc.RootElement.Deserialize<List<OmmElements>>(JsonOptions) ?? [];
         }
-        catch (JsonException)
+        catch (JsonException ex)
         {
             _logger.LogWarning(
+                ex,
                 "CelesTrak group {Group} returned 200 with an unparseable body: {Snippet}",
                 group, Snippet(body));
             return null;
