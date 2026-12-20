@@ -4,18 +4,18 @@
     "net11.0": {
       "Microsoft.AspNetCore.Authentication.JwtBearer": {
         "type": "Direct",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "iWIWAOw3TGa8OxAForwBWlkp/VCelVTYbSc633I6E8zfpjG456xOtSMGIiSEU2E6rdSfJS1vf+EySP19efab8g==",
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "1n4TdS4No+kiXZVdsMvHFiotNBy0AowH7udkVm8yz43S4pcQdDq9LF2vjBrCASTvcToG9avxFWvynYJ/0oXx1g==",
         "dependencies": {
           "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.19.2"
         }
       },
       "Microsoft.AspNetCore.OpenApi": {
         "type": "Direct",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "B5nHzRjpd5BhKN1ijqc2X4QVuQCCbQAWL/q3wpJgUBZou60IT0wgi1eiU3fF/DAj21RgBHXYAVNCV/AJ9y1GKw==",
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "irgiFC7FDQQ9vCesP2UCAeg1KnaPEzLxiQEvKhMUAAwVvac6DEewMzMegTIzspRn0GntGTBg8TSXb+dwzDOWnw==",
         "dependencies": {
           "Microsoft.OpenApi": "[3.11.0, 4.0.0)"
         }
