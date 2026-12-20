@@ -22,9 +22,9 @@
 
   <ItemGroup>
     <!-- JwtBearer validates Authelia's RFC 9068 access tokens (the clutterstock/test-api pattern). -->
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
     <!-- OpenAPI: built-in doc + Swashbuckle (the "v1" doc the CLI writes to openapi.json). -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
     <!-- GHSA-jhxf-6qff-p2jg: Microsoft.IdentityModel.Tokens 8.x still pulls in the vulnerable 10.0.2.
          Drop this once IdentityModel depends on a fixed version. -->
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
