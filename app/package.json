@@ -83,7 +83,7 @@
     "babel-plugin-istanbul@8.0.0": {
       "test-exclude": "^8.0.0"
     },
-    "glob@^13.0.0": "^14.0.6",
+    "glob@^13.0.0": "^15.0.20",
     "minimatch@^10.0.0": "^11.0.8",
     "css-select": {
       "css-what": "^8.1.0"
